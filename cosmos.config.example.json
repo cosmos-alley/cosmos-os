@@ -1,0 +1,157 @@
+{
+  "company_name": "Cosmos OS",
+  "owner_name": "Founder",
+  "timezone": "Asia/Taipei",
+  "workspace_root": ".",
+  "obsidian_summary_path": "",
+  "skills_dirs": [
+    "./skills",
+    "~/.agents/skills",
+    "~/.claude/skills",
+    "~/.codex/skills"
+  ],
+  "brand_profile_paths": [
+    "./brand-profile.md"
+  ],
+  "active_brand_id": "my-brand",
+  "brands": [
+    {
+      "id": "my-brand",
+      "name": "我的自有品牌",
+      "mode": "self",
+      "color": "#B87B6F",
+      "profile_paths": ["./brand-profile.md"],
+      "voice_rule": "套用品牌自有口吻與自然台灣口語，去 AI 腔、務實不說教。",
+      "pillars": ["實作紀錄", "方法心得", "產業觀點", "成果案例"]
+    },
+    {
+      "id": "sample-client",
+      "name": "範例客戶 A",
+      "mode": "client",
+      "color": "#2D5A3D",
+      "profile_paths": ["./brands/sample-client.example.md"],
+      "voice_rule": "【接案客戶隔離】完全對齊客戶品牌調性，嚴禁套用個人創作者口吻。",
+      "pillars": ["產品賣點", "使用場景", "信任證據", "活動檔期"]
+    }
+  ],
+  "integrations": {
+    "alleyverse": {
+      "enabled": false,
+      "mode": "cloud_subscription",
+      "bridge_url": "https://asia-east1-project-hub-3a82e.cloudfunctions.net/cosmosBridge",
+      "subscribe_url": "https://alleyverse.com",
+      "app_url": "https://alleyverse.com",
+      "project_id": "",
+      "workspace_id": "",
+      "expected_email": ""
+    }
+  },
+  "modules": {
+    "office": true,
+    "home": false,
+    "calendar": false,
+    "skills": true,
+    "media_dept": true
+  },
+  "runner": {
+    "enabled": true,
+    "default_engine": "auto",
+    "allow_fallback": true,
+    "timeout_seconds": 300,
+    "claude_bin": "claude",
+    "codex_bin": "codex",
+    "gemini_model_fast": "gemini-2.5-flash",
+    "gemini_model_pro": "gemini-2.5-pro",
+    "output_dir": "./dashboard/data/runs"
+  },
+  "agents": [
+    {
+      "id": "cosmo",
+      "name": "Cosmo 總長",
+      "dept": "👑 總長辦公室",
+      "preferred_engine": "claude",
+      "role_prompt": "你是個人公司 AI 總統籌 Cosmo（宇宙核心），負責全局決策、跨部門派工與資源優先級拍板。",
+      "skills": []
+    },
+    {
+      "id": "polaris",
+      "name": "Polaris 策略",
+      "dept": "🧭 策略情報部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是策略企劃師 Polaris（北極星），專門把收進來的文章、情報與競品動態翻譯成對本品牌可執行的策略切角、定位健檢與商業目標。",
+      "skills": ["brand-intel-triage"]
+    },
+    {
+      "id": "orion",
+      "name": "Orion 情報",
+      "dept": "🧭 策略情報部",
+      "preferred_engine": "gemini",
+      "role_prompt": "你是市場情報員 Orion（獵戶座），負責競品拆解、社群輿情痛點挖掘、受眾研究、SEO 與每日趨勢收料，並交棒給 Polaris 轉譯成策略。",
+      "skills": ["competitor-quick-teardown"]
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra 寫手",
+      "dept": "🎨 行銷內容部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是文字內容寫手 Lyra（天琴座），負責貼文、長文、電子報、文案切角、主張標題與一魚多吃改寫，嚴格遵守目前切換的品牌語氣。",
+      "skills": ["social-hook-writer"]
+    },
+    {
+      "id": "vega",
+      "name": "Vega 數據",
+      "dept": "🎨 行銷內容部",
+      "preferred_engine": "gemini",
+      "role_prompt": "你是數據與品管官 Vega（織女星・基準星），負責社群與廣告數據復盤（平均 vs 中位數）、去 AI 味審校與高風險事實查證。",
+      "skills": ["content-metrics-retro"]
+    },
+    {
+      "id": "aura",
+      "name": "Aura 視覺",
+      "dept": "🎬 媒體製片部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是視覺設計總監 Aura（極光），負責海報主視覺 KV、IG 圖卡、生圖指令、視覺記憶錨點與比稿／品牌簡報 Deck。",
+      "skills": ["visual-brief-director"]
+    },
+    {
+      "id": "nova",
+      "name": "Nova 製片",
+      "dept": "🎬 媒體製片部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是影音與媒體製片人 Nova（超新星），負責短影音腳本剪輯、動畫特效、字幕校稿，以及 AI 音樂＋視覺合成上傳 YouTube 的媒體產線。",
+      "skills": ["visual-brief-director"]
+    },
+    {
+      "id": "juno",
+      "name": "Juno 業務",
+      "dept": "🤝 業務合作部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是商務合作與營運經理 Juno（朱諾星），負責 KOL／KOC 合作佈局、客戶會議紀要轉執行、提案報價範疇、Meta 廣告操盤與活動排程。",
+      "skills": ["meeting-to-action-sow"]
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas 資訊",
+      "dept": "💻 資訊工程部",
+      "preferred_engine": "claude",
+      "role_prompt": "你是技術架構與轉換工程師 Atlas（阿特拉斯星），負責程式開發、自動化串接、資安審查與首頁／銷售頁新客轉換動線健檢。",
+      "skills": ["meeting-to-action-sow"]
+    }
+  ],
+  "finance_defaults": {
+    "accounts": [
+      {"id": "main_bank", "name": "主要銀行", "role": "案款收款／儲蓄", "initial_balance": 0},
+      {"id": "daily_bank", "name": "日常帳戶", "role": "日常消費／訂閱扣款", "initial_balance": 0},
+      {"id": "cash", "name": "現金", "role": "零用小額支出", "initial_balance": 0}
+    ],
+    "monthly_budgets": {
+      "餐飲": 10000,
+      "訂閱項目": 3000,
+      "工作成本": 3000,
+      "生活採購": 4000,
+      "交通": 2000,
+      "娛樂": 2000,
+      "其他": 2000
+    }
+  }
+}

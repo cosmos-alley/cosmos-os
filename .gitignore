@@ -1,0 +1,38 @@
+# Secrets & local configs (never commit!)
+.env
+.env.*
+!.env.example
+!**/.env.example
+cosmos.config.json
+brand-profile.md
+brands/*.md
+!brands/*.example.md
+
+# Local personal state, caches & execution outputs
+dashboard/data/hub_state.json
+dashboard/data/hub_state.legacy.bak.json
+dashboard/data/office_state.json
+dashboard/data/finance_state.json
+dashboard/data/calendar_cache.json
+dashboard/data/alleyverse_cache.json
+dashboard/data/dispatch_queue.json
+dashboard/data/token_usage.json
+dashboard/data/hub_summary.md
+dashboard/data/runs/
+dashboard/data/sop_memory/
+dashboard/data/sop_uploads/
+dashboard/data/custom_sops.json
+dashboard/data/crew.json
+dashboard/data/publish_queue.json
+dashboard/data/utm_links.json
+dashboard/data/media_assets.json
+dashboard/data/chats/
+dashboard/data/published/
+
+# Your own words for pre-publish-check.sh
+scripts/private-terms.txt
+
+# Runtime
+__pycache__/
+*.pyc
+.DS_Store
