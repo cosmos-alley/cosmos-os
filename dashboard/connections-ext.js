@@ -503,20 +503,42 @@
     }
   };
 
+  function renderNotice(title, detail, canRetry) {
+    const body = document.getElementById("connectionsModalBody");
+    if (!body) return;
+    body.innerHTML = `
+      <h3>
+        <span>🔑 連線與金鑰中心</span>
+        <button type="button" class="btn-px" onclick="closeModal('connectionsModal')">關閉 ✕</button>
+      </h3>
+      <div role="status" style="padding:18px 4px;font-size:13px;line-height:1.7;">
+        <strong style="font-size:15px;">${title}</strong>
+        <p style="margin:6px 0 14px;">${detail}</p>
+        ${canRetry ? `<button type="button" class="btn-px dark" onclick="openConnectionsModal()">重新連線</button>` : ""}
+      </div>`;
+  }
+
   window.refreshConnectionsModal = async function (keepFeedback) {
     try {
       const r = await fetch("/api/connections", { cache: "no-store" });
-      if (r.ok) {
-        connData = await r.json();
-        if (!keepFeedback) renderModal();
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      connData = await r.json();
+      if (!keepFeedback) renderModal();
+    } catch (e) {
+      if (keepFeedback) return;
+      if (e instanceof TypeError) {
+        renderNotice("連不到本機主控台", `這個網址（${location.host}）的主控台已經關閉。請在專案資料夾執行 <code>python3 start.py</code>，再按重新連線。已儲存的金鑰不會受影響。`, true);
+      } else {
+        renderNotice("連線設定讀取失敗", "主控台有回應，但讀不到連線資料。請重新啟動主控台後再試一次。已儲存的金鑰不會受影響。", true);
       }
-    } catch (e) {}
+    }
   };
 
   window.openConnectionsModal = async function () {
     mountShell();
-    await window.refreshConnectionsModal(false);
+    if (!connData) renderNotice("讀取中…", "正在檢查各項連線狀態。", false);
     if (typeof openModal === "function") openModal("connectionsModal");
+    await window.refreshConnectionsModal(false);
   };
 
   mountShell();
